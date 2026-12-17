@@ -1,0 +1,96 @@
+### PRUEBA 1. CONSULTAR TODOS LOS LIBROS
+GET http://127.0.0.1:8000/api/books
+Accept: application/json
+
+### PRUEBA 2. REGISTRAR LIBRO 1
+POST http://127.0.0.1:8000/api/books
+Content-Type: application/json
+Accept: application/json
+
+{
+    "title": "Don Quijote de la Mancha",
+    "author": "Miguel de Cervantes",
+    "description": "Novela clásica de la literatura española",
+    "price": 25.50,
+    "stock": 10,
+    "genre": "Novela"
+}
+
+### PRUEBA 2. REGISTRAR LIBRO 2
+POST http://127.0.0.1:8000/api/books
+Content-Type: application/json
+Accept: application/json
+
+{
+    "title": "Cien años de soledad",
+    "author": "Gabriel García Márquez",
+    "description": "Historia de la familia Buendía",
+    "price": 19.90,
+    "stock": 15,
+    "genre": "Realismo mágico"
+}
+
+### PRUEBA 2. REGISTRAR LIBRO 3
+POST http://127.0.0.1:8000/api/books
+Content-Type: application/json
+Accept: application/json
+
+{
+    "title": "La sombra del viento",
+    "author": "Carlos Ruiz Zafón",
+    "description": "Misterio literario ambientado en Barcelona",
+    "price": 22.00,
+    "stock": 8,
+    "genre": "Misterio"
+}
+
+### PRUEBA 3. CONSULTAR UN LIBRO POR ID
+GET http://127.0.0.1:8000/api/books/1
+Accept: application/json
+
+### PRUEBA 4. MODIFICAR PRECIO Y STOCK
+PUT http://127.0.0.1:8000/api/books/1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "price": 29.99,
+    "stock": 20
+}
+
+### PRUEBA 5. ACTUALIZAR PARCIALMENTE LA DESCRIPCIÓN
+PATCH http://127.0.0.1:8000/api/books/2
+Content-Type: application/json
+Accept: application/json
+
+{
+    "description": "Edición especial con nueva descripción del libro"
+}
+
+### PRUEBA 6. ELIMINAR UN LIBRO
+DELETE http://127.0.0.1:8000/api/books/3
+Accept: application/json
+
+### PRUEBA 7. CONSULTAR UN LIBRO INEXISTENTE (404)
+GET http://127.0.0.1:8000/api/books/99999
+Accept: application/json
+
+### PRUEBA 8. REGISTRAR UN LIBRO CON DATOS INCORRECTOS (422)
+POST http://127.0.0.1:8000/api/books
+Content-Type: application/json
+Accept: application/json
+
+{
+    "title": "",
+    "author": "",
+    "description": "Libro de prueba",
+    "price": -50,
+    "stock": -10,
+    "genre": ""
+}
+
+### Petición GET
+http://127.0.0.1:8000/api/books/search?author=Cervantes
+
+### Petición GET
+http://127.0.0.1:8000/api/books/genre?name=Misterio
